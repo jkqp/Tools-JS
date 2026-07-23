@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Montaigne Blocker</h1>
+    <p class="tagline">Block a distraction for 25 minutes.</p>
+  </header>
+
+  <form id="add-form" autocomplete="off">
+    <input id="site-input" type="text" placeholder="e.g. reddit.com" aria-label="Website to block" />
+    <button id="add-btn" type="submit" title="Add to list" aria-label="Add">+</button>
+  </form>
+  <p id="error" class="error" role="alert"></p>
+
+  <ul id="site-list"></ul>
+  <p id="empty" class="empty">No sites yet. Add one above.</p>
+
+  <button id="block-all" type="button">⏳ Block all sites for 25 min</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

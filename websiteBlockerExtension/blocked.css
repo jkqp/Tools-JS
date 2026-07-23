@@ -1,0 +1,94 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f2ece1;
+  background: #14110e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  max-width: 1000px;
+  padding: 40px 32px;
+}
+
+.portrait {
+  margin: 0;
+  flex: 0 0 auto;
+}
+.portrait img {
+  width: clamp(180px, 26vw, 320px);
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.content {
+  flex: 1 1 340px;
+  min-width: 300px;
+}
+
+#quote {
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+cite {
+  display: block;
+  margin-top: 16px;
+  font-size: 15px;
+  font-style: normal;
+  color: #c9a227;
+  letter-spacing: 0.5px;
+}
+
+.block-info {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #3a352f;
+}
+
+.site-line {
+  margin: 0 0 14px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  color: #a89f90;
+}
+.site-line b { color: #f2ece1; }
+
+.countdown-label {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a89f90;
+}
+
+.countdown {
+  margin: 4px 0 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: #c9a227;
+}
+
+.countdown.done {
+  font-size: 26px;
+  color: #7fae6f;
+}
