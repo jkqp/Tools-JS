@@ -20,8 +20,49 @@ body {
 }
 
 header { margin-bottom: 12px; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 h1 { font-size: 16px; margin: 0; letter-spacing: 0.3px; }
 .tagline { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+#settings-toggle { font-size: 16px; }
+
+#settings-panel {
+  margin: 0 0 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+#settings-panel label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+#settings-form { display: flex; gap: 6px; }
+#minutes-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+#minutes-input:focus { outline: none; border-color: var(--accent); }
+#settings-save {
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #241f10;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#settings-save:hover { filter: brightness(1.08); }
+.settings-msg { margin: 6px 0 0; font-size: 11px; color: var(--muted); min-height: 14px; }
+.settings-msg.error-msg { color: var(--danger); }
 
 #add-form {
   display: flex;

@@ -2,9 +2,28 @@
 // Owns the block list, the declarativeNetRequest redirect rules, and the timers
 // that lift a block after BLOCK_MINUTES.
 
-const BLOCK_MINUTES = 25;
+const DEFAULT_BLOCK_MINUTES = 25;
+const MIN_BLOCK_MINUTES = 1;
+const MAX_BLOCK_MINUTES = 1440;
 const ALARM_PREFIX = "unblock:";
 const FIRST_RULE_ID = 1000; // stay clear of any reserved low ids
+
+async function getBlockMinutes() {
+  const { blockMinutes } = await chrome.storage.local.get("blockMinutes");
+  const n = Number(blockMinutes);
+  return Number.isFinite(n) && n >= MIN_BLOCK_MINUTES && n <= MAX_BLOCK_MINUTES
+    ? n
+    : DEFAULT_BLOCK_MINUTES;
+}
+
+async function setBlockMinutes(value) {
+  const n = Math.floor(Number(value));
+  if (!Number.isFinite(n) || n < MIN_BLOCK_MINUTES || n > MAX_BLOCK_MINUTES) {
+    return { ok: false, error: `Enter a number between ${MIN_BLOCK_MINUTES} and ${MAX_BLOCK_MINUTES}` };
+  }
+  await chrome.storage.local.set({ blockMinutes: n });
+  return { ok: true, blockMinutes: n };
+}
 
 // ---- storage helpers --------------------------------------------------------
 
@@ -42,7 +61,8 @@ async function blockSite(domain) {
   const state = await getState();
   if (!state.sites.includes(domain)) return { ok: false, error: "not in list" };
 
-  const expiresAt = Date.now() + BLOCK_MINUTES * 60 * 1000;
+  const minutes = await getBlockMinutes();
+  const expiresAt = Date.now() + minutes * 60 * 1000;
 
   // Reuse the existing rule id if this domain is already blocked (re-blocking
   // just refreshes the timer); otherwise allocate a fresh one.
@@ -153,7 +173,9 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   (async () => {
     switch (msg.type) {
-      case "getState":   sendResponse(await getState()); break;
+      case "getState":   sendResponse({ ...(await getState()), blockMinutes: await getBlockMinutes() }); break;
+      case "getSettings": sendResponse({ blockMinutes: await getBlockMinutes() }); break;
+      case "setBlockMinutes": sendResponse(await setBlockMinutes(msg.value)); break;
       case "addSite":    sendResponse(await addSite(msg.domain)); break;
       case "removeSite": sendResponse(await removeSite(msg.domain)); break;
       case "blockSite":  sendResponse(await blockSite(msg.domain)); break;

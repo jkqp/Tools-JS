@@ -6,9 +6,21 @@
 </head>
 <body>
   <header>
-    <h1>Montaigne Blocker</h1>
-    <p class="tagline">Block a distraction for 25 minutes.</p>
+    <div class="header-row">
+      <h1>Montaigne Blocker</h1>
+      <button id="settings-toggle" type="button" class="icon-btn" aria-label="Settings" title="Settings">⚙</button>
+    </div>
+    <p class="tagline">Block a distraction for <span id="duration-label">25</span> minutes.</p>
   </header>
+
+  <section id="settings-panel" hidden>
+    <label for="minutes-input">Block duration (minutes)</label>
+    <form id="settings-form" autocomplete="off">
+      <input id="minutes-input" type="number" min="1" max="1440" step="1" />
+      <button id="settings-save" type="submit">Save</button>
+    </form>
+    <p id="settings-msg" class="settings-msg" role="status"></p>
+  </section>
 
   <form id="add-form" autocomplete="off">
     <input id="site-input" type="text" placeholder="e.g. reddit.com" aria-label="Website to block" />
@@ -19,7 +31,7 @@
   <ul id="site-list"></ul>
   <p id="empty" class="empty">No sites yet. Add one above.</p>
 
-  <button id="block-all" type="button">⏳ Block all sites for 25 min</button>
+  <button id="block-all" type="button">⏳ Block all sites for <span id="block-all-minutes">25</span> min</button>
 
   <script src="popup.js"></script>
 </body>

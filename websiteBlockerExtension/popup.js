@@ -7,6 +7,13 @@ const errorEl = document.getElementById("error");
 const inputEl = document.getElementById("site-input");
 const formEl = document.getElementById("add-form");
 const blockAllBtn = document.getElementById("block-all");
+const settingsToggle = document.getElementById("settings-toggle");
+const settingsPanel = document.getElementById("settings-panel");
+const settingsForm = document.getElementById("settings-form");
+const minutesInput = document.getElementById("minutes-input");
+const settingsMsg = document.getElementById("settings-msg");
+const durationLabel = document.getElementById("duration-label");
+const blockAllMinutesLabel = document.getElementById("block-all-minutes");
 
 let tickTimer = null;
 
@@ -27,7 +34,12 @@ function formatRemaining(ms) {
 }
 
 function render(state) {
-  const { sites, blocks } = state;
+  const { sites, blocks, blockMinutes } = state;
+  if (blockMinutes) {
+    durationLabel.textContent = blockMinutes;
+    blockAllMinutesLabel.textContent = blockMinutes;
+    if (document.activeElement !== minutesInput) minutesInput.value = blockMinutes;
+  }
   listEl.innerHTML = "";
 
   emptyEl.style.display = sites.length ? "none" : "block";
@@ -125,6 +137,27 @@ formEl.addEventListener("submit", async (e) => {
 
 blockAllBtn.addEventListener("click", async () => {
   await send({ type: "blockAll" });
+  refresh();
+});
+
+settingsToggle.addEventListener("click", () => {
+  const isHidden = settingsPanel.hasAttribute("hidden");
+  if (isHidden) settingsPanel.removeAttribute("hidden");
+  else settingsPanel.setAttribute("hidden", "");
+  settingsMsg.textContent = "";
+});
+
+settingsForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  settingsMsg.textContent = "";
+  const res = await send({ type: "setBlockMinutes", value: minutesInput.value });
+  if (!res.ok) {
+    settingsMsg.classList.add("error-msg");
+    settingsMsg.textContent = res.error;
+    return;
+  }
+  settingsMsg.classList.remove("error-msg");
+  settingsMsg.textContent = "Saved.";
   refresh();
 });
 
